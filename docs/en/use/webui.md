@@ -253,6 +253,8 @@ The detail timeline uses a compact grouped layout: "Plugin handler triggered (Ty
 
 Agents fold their execution chain by default. Click Agent execution to expand request preparation, tools, and plugin hooks; Raw data exposes the Agent's own fields. Folding follows actual span parent relationships, without capturing unrelated interleaved branches. Expansion preserves record order and final responses stay on the main line. Collapsed headers retain internal error indicators, and folding does not change call, response, or span counts.
 
+When a trace is truncated, the Agent's tool call count shows a lower bound. For example, **≥20 tool calls** means the trace retained 20 calls for that Agent. The actual total may be higher.
+
 ![Compact grouped timeline with a collapsed Agent (preview data)](images/trace-timeline-en.jpg)
 
 Under Settings → General, Log & Cache Cleanup is now Log, Cache & Trace Cleanup. Total usage includes the trace database and its sidecar files. The menu adds Clear Trace Data, and Clean All includes historical traces. Confirmation warns that completed/interrupted traces are permanently removed while running traces are retained; the database file is not deleted directly. Clean Logs and Clean Cache do not clear traces.

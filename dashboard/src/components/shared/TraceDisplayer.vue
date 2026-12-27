@@ -1190,7 +1190,10 @@ onBeforeUnmount(() => {
                         <div v-if="model.provider">{{ tm("chips.provider", { id: model.provider }) }}</div>
                       </v-tooltip>
                       <v-chip v-for="persona in row.agentInfo.personas" :key="persona" class="timeline-metadata-chip" size="x-small" variant="tonal" :title="tm('chips.persona', { id: persona })"><template #prepend><Heart :size="12" aria-hidden="true" /></template>{{ persona }}</v-chip>
-                      <v-chip v-if="row.agentInfo.toolCalls" class="timeline-metadata-chip" size="x-small" variant="tonal"><template #prepend><Wrench :size="12" aria-hidden="true" /></template>{{ tm("chips.toolCalls", { count: row.agentInfo.toolCalls }) }}</v-chip>
+                      <v-chip v-if="row.agentInfo.toolCalls" class="timeline-metadata-chip" size="x-small" variant="tonal">
+                        <template #prepend><Wrench :size="12" aria-hidden="true" /></template>
+                        {{ tm("chips.toolCalls", { count: selectedEvent.truncated ? `≥${row.agentInfo.toolCalls}` : row.agentInfo.toolCalls }) }}
+                      </v-chip>
                     </template>
                     <v-chip v-if="row.category" size="x-small" variant="tonal">{{ tm(`handlerCategories.${row.category}`) }}</v-chip>
                     <span v-if="row.group" class="timeline-group-count">{{ tm("groups.count", { count: row.group.records.length }) }}</span>
